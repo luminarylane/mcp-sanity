@@ -4,6 +4,8 @@ Standalone Model Context Protocol server for Sanity-backed blog operations.
 
 This package exposes a stdio MCP server that lets MCP-compatible clients list, read, create, publish, and delete blog posts in a Sanity dataset.
 
+This repository contains no embedded credentials or project-specific secrets. All runtime access is driven through environment variables.
+
 ## Features
 
 Tools provided by the server:

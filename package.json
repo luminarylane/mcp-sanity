@@ -2,6 +2,15 @@
   "name": "mcp-sanity",
   "version": "0.1.0",
   "description": "Standalone MCP server for managing Sanity-backed blog content",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/luminarylane/mcp-sanity.git"
+  },
+  "bugs": {
+    "url": "https://github.com/luminarylane/mcp-sanity/issues"
+  },
+  "homepage": "https://github.com/luminarylane/mcp-sanity#readme",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
