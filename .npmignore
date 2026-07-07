@@ -1,0 +1,7 @@
+src/
+node_modules/
+.github/
+.env
+.DS_Store
+npm-debug.log*
+tsconfig.json
