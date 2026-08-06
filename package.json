@@ -5,12 +5,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/luminarylane/sanity-mcp-server.git"
+    "url": "git+https://github.com/luminarylane/mcp-sanity.git"
   },
   "bugs": {
-    "url": "https://github.com/luminarylane/sanity-mcp-server/issues"
+    "url": "https://github.com/luminarylane/mcp-sanity/issues"
   },
-  "homepage": "https://github.com/luminarylane/sanity-mcp-server#readme",
+  "homepage": "https://github.com/luminarylane/mcp-sanity#readme",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

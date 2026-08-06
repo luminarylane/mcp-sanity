@@ -2,7 +2,7 @@
   "name": "io.github.luminarylane/sanity-mcp-server",
   "description": "Manage Sanity-backed blog content through a stdio MCP server.",
   "repository": {
-    "url": "https://github.com/luminarylane/sanity-mcp-server",
+    "url": "https://github.com/luminarylane/mcp-sanity",
     "source": "github"
   },
   "packages": [
