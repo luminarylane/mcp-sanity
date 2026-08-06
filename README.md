@@ -1,8 +1,16 @@
 # mcp-sanity
 
+> **VENDORED INTERIM COPY** of [luminarylane/mcp-sanity](https://github.com/luminarylane/mcp-sanity)
+> (branch `feat/standalone-ci-release`). Copied here to validate the Lane
+> integration while the upstream package is finalized. Once `mcp-sanity` is
+> published to npm, this directory is deleted and Lane consumes the npm package
+> instead — the only change required is the `SANITY_MCP_SERVER` env override in
+> `src/lane-operator/config.py`. Do not diverge this copy from upstream; push
+> fixes upstream. See ticket #2394.
+
 Standalone Model Context Protocol server for Sanity-backed blog operations.
 
-This package exposes a stdio MCP server that lets MCP-compatible clients list, read, create, publish, and delete blog posts in a Sanity dataset.
+This package exposes a stdio MCP server that lets MCP-compatible clients list, read, create, publish, delete, and upload images for blog posts in a Sanity dataset.
 
 This repository contains no embedded credentials or project-specific secrets. All runtime access is driven through environment variables.
 
@@ -13,6 +21,7 @@ Tools provided by the server:
 - `sanity_blog_list`
 - `sanity_blog_get`
 - `sanity_blog_upsert`
+- `sanity_image_upload`
 - `sanity_blog_publish`
 - `sanity_blog_delete`
 
@@ -44,7 +53,7 @@ export SANITY_API_TOKEN=<token>
 ### Install from npm
 
 ```bash
-npm install mcp-sanity
+npx -y @luminarylane/sanity-mcp-server
 ```
 
 ### Install locally for development
@@ -62,7 +71,7 @@ SANITY_PROJECT_ID=<project-id> \
 SANITY_DATASET=production \
 SANITY_API_VERSION=2024-07-01 \
 SANITY_API_TOKEN=<token> \
-mcp-sanity
+luminarylane-sanity-mcp
 ```
 
 ### Run the built server directly
@@ -94,7 +103,8 @@ Example MCP config:
 {
   "mcpServers": {
     "sanity-blog": {
-      "command": "mcp-sanity",
+      "command": "npx",
+      "args": ["-y", "@luminarylane/sanity-mcp-server"],
       "env": {
         "SANITY_PROJECT_ID": "your-project-id",
         "SANITY_DATASET": "production",
@@ -113,7 +123,7 @@ If you are developing from a local checkout instead of an installed package, poi
   "mcpServers": {
     "sanity-blog": {
       "command": "node",
-      "args": ["/absolute/path/to/mcp-sanity/dist/index.js"],
+      "args": ["/absolute/path/to/sanity-mcp-server/dist/index.js"],
       "env": {
         "SANITY_PROJECT_ID": "your-project-id",
         "SANITY_DATASET": "production",
@@ -146,16 +156,8 @@ GitHub Actions CI is configured in `.github/workflows/ci.yml` and runs on pushes
 
 ## Publishing notes
 
-This repository includes basic npm publish ergonomics but does not publish automatically.
-
-Before publishing manually:
-
-```bash
-npm run validate
-npm publish
-```
-
-The `prepublishOnly` script rebuilds the package and runs `npm pack --dry-run` as a final guard.
+Publishing is performed by GitHub Actions from a signed `vX.Y.Z` tag using npm
+trusted publishing with provenance. Do not publish manually from a workstation.
 
 ## Repository checklist
 
