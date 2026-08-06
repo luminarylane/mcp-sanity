@@ -1,21 +1,21 @@
 {
-  "name": "mcp-sanity",
-  "version": "0.1.0",
+  "name": "@luminarylane/sanity-mcp-server",
+  "version": "1.0.0",
   "description": "Standalone MCP server for managing Sanity-backed blog content",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/luminarylane/mcp-sanity.git"
+    "url": "git+https://github.com/luminarylane/sanity-mcp-server.git"
   },
   "bugs": {
-    "url": "https://github.com/luminarylane/mcp-sanity/issues"
+    "url": "https://github.com/luminarylane/sanity-mcp-server/issues"
   },
-  "homepage": "https://github.com/luminarylane/mcp-sanity#readme",
+  "homepage": "https://github.com/luminarylane/sanity-mcp-server#readme",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "bin": {
-    "mcp-sanity": "dist/index.js"
+    "luminarylane-sanity-mcp": "dist/index.js"
   },
   "exports": {
     ".": {
@@ -25,7 +25,9 @@
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md"
   ],
   "keywords": [
     "mcp",
@@ -46,6 +48,9 @@
     "start": "node dist/index.js",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "validate": "npm run clean && npm run build && npm run typecheck && npm pack --dry-run"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "^2.0.0-beta.1",

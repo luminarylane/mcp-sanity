@@ -1,0 +1,16 @@
+{
+  "name": "io.github.luminarylane/sanity-mcp-server",
+  "description": "Manage Sanity-backed blog content through a stdio MCP server.",
+  "repository": {
+    "url": "https://github.com/luminarylane/sanity-mcp-server",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@luminarylane/sanity-mcp-server",
+      "version": "1.0.0",
+      "transport": { "type": "stdio" }
+    }
+  ]
+}
