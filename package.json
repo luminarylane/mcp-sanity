@@ -46,8 +46,9 @@
     "dev": "tsx --watch src/index.ts",
     "prepublishOnly": "npm run clean && npm run build && npm pack --dry-run",
     "start": "node dist/index.js",
+    "test": "node --test test/*.test.js",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "validate": "npm run clean && npm run build && npm run typecheck && npm pack --dry-run"
+    "validate": "npm run clean && npm run build && npm run typecheck && npm test && npm pack --dry-run"
   },
   "publishConfig": {
     "access": "public"
