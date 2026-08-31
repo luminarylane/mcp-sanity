@@ -56,7 +56,7 @@
   "dependencies": {
     "@modelcontextprotocol/server": "^2.0.0-beta.1",
     "@sanity/client": "^6.29.1",
-    "groq": "^3.99.0",
+    "groq": "^6.11.0",
     "zod": "^4.2.0"
   },
   "devDependencies": {
